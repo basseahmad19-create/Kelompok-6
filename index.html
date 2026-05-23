@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beban Pikiran</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  background:#f3f3f3;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  margin-top:40px;
+}
+
+input{
+  width:320px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid gray;
+  font-size:16px;
+}
+
+.box{
+  width:170px;
+  height:170px;
+  background:#9fc5ff;
+  margin:30px auto;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:25px;
+  transition:0.5s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Beban Pikiran 🧠</h1>
+
+  <p>Ketik apa yang kamu rasakan</p>
+
+  <input type="text" id="text" placeholder="contoh: capek, stres, senang">
+
+  <div class="box" id="box">
+    😊
+  </div>
+
+</div>
+
+<script>
+
+const text = document.getElementById("text");
+const box = document.getElementById("box");
+
+text.addEventListener("input", function(){
+
+  let isi = text.value.toLowerCase();
+
+  // kata positif
+  let positif = ["senang","bahagia","happy","semangat","baik","tenang"];
+
+  // kata negatif
+  let negatif = ["capek","stres","sedih","marah","bingung","beban","lelah"];
+
+  let posisi = 0;
+
+  // cek kata negatif
+  negatif.forEach(kata => {
+    if(isi.includes(kata)){
+      posisi += 80;
+      box.innerHTML = "😵‍💫";
+    }
+  });
+
+  // cek kata positif
+  positif.forEach(kata => {
+    if(isi.includes(kata)){
+      posisi -= 50;
+      box.innerHTML = "😄";
+    }
+  });
+
+  // jika kosong
+  if(isi === ""){
+    posisi = 0;
+    box.innerHTML = "😊";
+  }
+
+  box.style.transform = `translateY(${posisi}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
